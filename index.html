@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<title>Ruleta de la cena</title>
+<meta name="claude:search" content="Juego de sobremesa: una ruleta en forma de granada con ocho categorías de preguntas divertidas para una cena familiar. Se gira por turnos, sale una pregunta o un reto, y se pueden cambiar los nombres y agregar preguntas propias. Party game, spin the wheel, rompehielos, icebreaker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc2bd,#3d0716);--ink:light-dark(#4a0818,#ffe4dc);--red:light-dark(#b3152f,#d92645);--deep:light-dark(#8c0d26,#260410);--card:light-dark(#fff3ea,#5a0f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Chango,Outfit,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(25px,4vw,34px)}
+button,input,select{font:inherit;min-height:46px;border-radius:14px;border:2px solid var(--ink);padding:8px 14px;color:var(--ink);background:transparent}
+button{font-weight:700;cursor:pointer}input,select{width:100%;background:var(--card)}
+:focus-visible{outline:3px solid #ffb627;outline-offset:3px}
+.in{max-width:1080px;margin:auto;padding:clamp(18px,3.5vw,48px) max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center}
+#wheel{display:block;width:100%;max-width:min(560px,78vh);margin:auto;overflow:visible}
+#disc{transform-origin:250px 290px;transform-box:view-box}
+#disc text{font:700 21px Outfit,sans-serif;text-anchor:middle}
+h1{font-size:clamp(32px,5vw,52px)}
+.turn{margin:18px 0 8px;font-size:20px}.turn b{font-size:1.25em}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#chips button{border-color:transparent;background:var(--card);font-weight:600}
+#chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#spin{width:100%;min-height:68px;font:400 25px Chango,Outfit,sans-serif;background:var(--red);color:#fff;border:0;box-shadow:0 6px 0 var(--deep)}
+#spin:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}#spin:disabled{opacity:.65}
+#left{margin:16px 0 0}
+@media(max-width:640px){#top{grid-template-columns:minmax(0,1fr);gap:12px}#side{display:contents}h1{order:-1;text-align:center}#wheel{order:0;max-width:min(92vw,50vh)}.turn{order:1;text-align:center;margin:0}#spin{order:2}#chips{order:3;justify-content:center;margin:8px 0 0}#left{order:4;text-align:center;margin:0}}
+</style>
+<main class="in" id="top">
+<svg id="wheel" viewBox="0 0 500 545" role="img" aria-label="Ruleta en forma de granada con ocho categorías">
+<path d="M196 78 176 6q24 12 38 26Q228 14 250 0q22 14 36 32 14-14 38-26l-20 72Z" fill="#8c0d26"/><path d="M250 0q22 14 36 32 14-14 38-26l-20 72h-54Z" fill="#b3152f"/>
+<circle cx="250" cy="290" r="248" fill="#8c0d26"/><path d="M250 42a248 248 0 0 1 0 496 258 258 0 0 0 0-496Z" fill="#b3152f"/><circle cx="250" cy="290" r="248" fill="none" stroke="#e8455c" stroke-width="3"/>
+<g id="disc"></g>
+<circle cx="250" cy="290" r="40" fill="#8c0d26"/><circle cx="250" cy="290" r="31" fill="#d92645"/><path d="M233 278a22 22 0 0 1 22-9" fill="none" stroke="#ffc2bd" stroke-width="6" stroke-linecap="round"/>
+<path d="M224 48h52l-26 48Z" fill="#fff3ea" stroke="#4a0818" stroke-width="5" stroke-linejoin="round"/>
+</svg>
+<div id="side"><h1>Ruleta de la cena</h1>
+<p class="turn" aria-live="polite">Le toca a <b id="who"></b></p>
+<div id="chips" aria-label="Elegir a quién le toca"></div>
+<button id="spin">Girar la ruleta</button>
+<p id="left"></p></div>
+</main>
+
+<style>
+#how{background:var(--red);color:#fff}
+#how ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+#how b{display:block;font-size:21px;line-height:1.25;margin-bottom:4px}
+@media(max-width:640px){#how ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="how"><div class="in"><h2>Cómo se juega</h2><ol>
+<li><b>Gira y lee en voz alta</b>Quien tiene el turno gira, y la persona a su derecha le lee la pregunta.</li>
+<li><b>Contesta y cuenta el porqué</b>La gracia está en la explicación. Los demás pueden repreguntar una vez.</li>
+<li><b>Si no te late, cámbiala</b>Toca «Otra pregunta» sin dar explicaciones. Aquí nadie pierde.</li>
+</ol></div></section>
+
+<style>
+#edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,64px)}
+#edit label{display:block;font-weight:600;margin:14px 0 4px}
+#names{display:grid;gap:10px;margin:16px 0}#names div{display:flex;gap:8px}
+#own{list-style:none;padding:0;margin:16px 0 0}#own li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:2px solid var(--card)}
+#own span,#names input{flex:1;overflow-wrap:anywhere}#add{margin-top:14px;background:var(--ink);color:var(--bg)}
+@media(max-width:640px){#edit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="in" id="edit">
+<div><h2>Quiénes juegan</h2><div id="names"></div><button id="plus">Agregar a alguien</button></div>
+<div><h2>Agrega tus preguntas</h2><form id="f"><label for="qcat">Categoría</label><select id="qcat"></select><label for="qtext">Pregunta</label><input id="qtext" maxlength="180" required autocomplete="off" placeholder="¿Cuál es el chiste que nunca falla en esta familia?"><button id="add">Agregar a la ruleta</button></form><ul id="own"></ul></div>
+<div><button id="reset">Volver a usar todas las preguntas</button></div>
+</section>
+
+<style>
+dialog{border:0;border-radius:30px;width:min(620px,calc(100vw - 24px));max-width:none;padding:clamp(24px,5vw,44px);box-shadow:0 0 0 8px #8c0d26}
+dialog::backdrop{background:#260410d9}
+dialog[open]{animation:pop .35s cubic-bezier(.2,1.5,.5,1)}@keyframes pop{from{transform:scale(.8)}}
+dialog p{margin:0}#dcat{font-weight:700;font-size:19px}#dq{font-size:clamp(26px,5.4vw,38px);line-height:1.2;font-weight:700;margin:18px 0;text-wrap:balance;outline:0}
+#dhow{font-size:18px}dialog div{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+dialog button{color:inherit;border-color:currentColor;flex:1 1 150px;min-height:54px}
+#next{background:#4a0818;color:#fff;border-color:#4a0818}
+</style>
+<dialog id="d" aria-labelledby="dq"><p id="dcat"></p><h2 id="dq" tabindex="-1" style="font-family:inherit"></h2><p id="dhow"></p><div><button id="clock"></button><button id="swap">Otra pregunta</button><button id="next">Siguiente turno</button></div></dialog>
+
+<script>{
+const C=[
+{n:'¿Qué prefieres?',l:['¿Qué','prefieres?'],bg:'#ffb627',fg:'#4a0818',how:'Hay que elegir una. No se vale «depende».',q:[
+'¿Volar, pero solo a un metro del piso, o ser invisible, pero solo cuando nadie te ve?',
+'¿Hablar todos los idiomas del mundo o entender a los animales?',
+'¿Latkes todo el año o sufganiyot todo el año?',
+'¿Que tu vida tenga música de fondo o risas grabadas?',
+'¿Vivir una semana en un castillo sin internet o en un cuarto chiquito con el mejor internet del mundo?',
+'¿Tener un chofer o un chef para siempre?',
+'¿Una pausa para la vida real o un botón de regresar diez segundos?',
+'¿Llegar siempre una hora antes o siempre veinte minutos tarde?',
+'¿Que cada estornudo tuyo lance confeti o que cada risa tuya suene a trompeta?']},
+{n:'Imagínate',l:['Imagínate','que…'],bg:'#0b7a75',fg:'#ffffff',how:'Mientras más detalles inventes, mejor.',q:[
+'Te toca dar una clase de una hora mañana, sin preparar nada. ¿De qué la das?',
+'Abres un restaurante con un solo platillo. ¿Cuál es y cómo se llama el lugar?',
+'Un elefante llega a vivir a tu casa. ¿Cómo se llama y dónde duerme?',
+'Puedes invitar a esta cena a un personaje histórico. ¿A quién sientas y junto a quién?',
+'Hacen una película de tu vida. ¿Es comedia, aventura o musical, y cómo se titula?',
+'Despiertas siendo alcalde o alcaldesa de la ciudad. ¿Cuál es tu primera ley absurda?',
+'Te ganas un viaje para salir hoy mismo. ¿A dónde vas y qué es lo primero que comes?',
+'Todos abrimos un negocio juntos. ¿Qué vendemos y qué puesto tiene cada quien?',
+'Tu refrigerador puede hablar. ¿Qué diría de ti?']},
+{n:'A comer',l:['A','comer'],bg:'#f2542d',fg:'#2d0310',how:'Se vale antojarse. Si hay polémica, que vote la mesa.',q:[
+'¿Cuál es la combinación de comida más rara que te encanta?',
+'¿Qué platillo te sabe a tu infancia?',
+'Si solo pudieras usar una salsa el resto de tu vida, ¿cuál sería?',
+'¿Qué comida juraste odiar y hoy te fascina?',
+'¿Qué platillo de las fiestas judías debería comerse todas las semanas?',
+'Diseña tu sándwich perfecto, capa por capa.',
+'¿Cuál ha sido tu mayor desastre en la cocina?',
+'¿Qué postre serías y por qué?',
+'¿Qué comida defenderías en un juicio aunque nadie más la quiera?']},
+{n:'Recuerdos felices',l:['Recuerdos','felices'],bg:'#ff9db0',fg:'#4a0818',how:'Si alguien más estuvo ahí, puede contar su versión.',q:[
+'¿Cuándo fue la última vez que te reíste hasta llorar?',
+'¿Cuál era tu juego favorito en la infancia?',
+'¿Qué viaje repetirías exactamente igual?',
+'¿Qué moda usaste con todo el orgullo del mundo y hoy te da risa?',
+'¿Qué querías ser de grande cuando ibas en la primaria?',
+'¿Cuál fue el mejor regalo que has recibido, sin importar lo que costó?',
+'¿Qué canción te transporta de inmediato a otra época?',
+'¿Cuál fue lo más divertido que te pasó este año?',
+'¿Qué programa o caricatura no te perdías por nada?']},
+{n:'Adivinen',l:['Adivinen','qué diré'],bg:'#7a1c4b',fg:'#ffffff',clock:3,how:'Piensa tu respuesta sin decirla. A la cuenta de tres, los demás la adivinan.',q:[
+'¿Cuál es mi antojo de medianoche?',
+'¿Qué superpoder escogería?',
+'¿A qué ciudad me iría mañana mismo?',
+'¿Qué canción pondría para bailar?',
+'Si fuera un animal, ¿cuál sería?',
+'¿Qué me llevaría a una isla desierta, además de comida?',
+'¿Qué película puedo ver mil veces?',
+'¿Qué haría primero si tuviera un día libre sin celular?',
+'¿Cuál es mi sabor de helado de toda la vida?']},
+{n:'Todos señalan',l:['Todos','señalan'],bg:'#6fd0c0',fg:'#2d0310',clock:3,how:'A la cuenta de tres, cada quien señala a alguien de la mesa. Se vale señalarse.',q:[
+'¿Quién haría amigos primero en un país donde no habla el idioma?',
+'¿Quién ganaría un concurso de baile?',
+'¿Quién sobreviviría más tiempo en una isla desierta?',
+'¿Quién se reiría primero en un momento muy serio?',
+'¿Quién adoptaría diez perros en un solo día?',
+'¿Quién sería el mejor agente secreto?',
+'¿Quién ganaría un programa de concursos en la tele?',
+'¿Quién podría platicar una hora con un desconocido en el súper?',
+'¿Quién armaría la mejor fiesta con solo veinte minutos de aviso?']},
+{n:'Reto exprés',l:['Reto','exprés'],bg:'#fff3ea',fg:'#4a0818',clock:30,how:'Tienes 30 segundos. Los aplausos son obligatorios.',q:[
+'Anuncia lo que hay en tu plato como si fuera un partido de futbol.',
+'Imita un animal hasta que alguien lo adivine.',
+'Véndele a la mesa una servilleta como si fuera un lujo.',
+'Tararea una canción hasta que alguien la adivine.',
+'Da el pronóstico del clima de esta mesa.',
+'Cuenta la trama de una película famosa en tres frases, sin decir el título.',
+'Dile algo bonito a cada persona de la mesa, sin repetir palabras.',
+'Di cinco cosas redondas, cinco amarillas y cinco que hacen ruido.',
+'Haz un brindis solemne en honor del salero.']},
+{n:'¿Cuál año nuevo?',l:['¿Cuál año','nuevo?'],bg:'#ff7a45',fg:'#2d0310',how:'Nosotros ya vamos en el 5787, así que esto es puro bonus.',q:[
+'El nuestro ya fue en Rosh Hashaná. ¿Qué le presumirías del 5787 a alguien que apenas va a estrenar el 2027?',
+'Si hasta los árboles tienen su año nuevo, ¿a qué otra cosa le inventarías uno?',
+'Inventa una tradición de 31 de diciembre para gente que no festeja el 31 de diciembre.',
+'Doce uvas o manzana con miel: defiende una como si fueras su abogado.',
+'¿Qué propósito facilísimo podrías cumplir antes del postre?',
+'Ponle título al 2026, como si fuera una telenovela.',
+'¿Qué invento te gustaría que saliera en 2027?',
+'¿Qué cosa chiquita quieres hacer más seguido el año que entra?',
+'Si a medianoche todos se convierten en algo, como la carroza de Cenicienta, ¿en qué te conviertes?']}];
+const $=i=>document.getElementById(i),K='ruleta-cena-1',calm=matchMedia('(prefers-reduced-motion:reduce)');
+let S={names:['Jair','Esposa','Mamá','Hermana'],used:[],own:[],turn:0,cur:null},rot=0,last=-1,tick;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+const pool=c=>[...C[c].q,...S.own.filter(o=>o.c===c).map(o=>o.q)];
+const free=c=>pool(c).filter(q=>!S.used.includes(q));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const el=(t,p)=>Object.assign(document.createElement(t),p);
+
+const pt=(a,r)=>{a=(a-90)*Math.PI/180;return[250+r*Math.cos(a),290+r*Math.sin(a)].map(n=>n.toFixed(1)).join(' ')};
+$('disc').innerHTML=C.map((c,i)=>{const a=i*45,seeds=[[-9,110],[5,116],[-3,88],[11,92],[0,64]].map(([d,r])=>{const [x,y]=pt(a+d,r).split(' ');return`<ellipse cx="${x}" cy="${y}" rx="7.5" ry="11" transform="rotate(${a+d} ${x} ${y})" fill="${c.fg}" opacity=".22"/>`}).join('');
+return`<path d="M250 290L${pt(a-22.5,226)}A226 226 0 0 1 ${pt(a+22.5,226)}Z" fill="${c.bg}" stroke="#8c0d26" stroke-width="4"/>${seeds}<g transform="rotate(${a} 250 290)" fill="${c.fg}"><text x="250" y="124">${c.l[0]}</text><text x="250" y="149">${c.l[1]}</text></g>`}).join('');
+$('qcat').innerHTML=C.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('');
+
+const who=i=>S.names[i].trim()||'Jugador '+(i+1);
+function head(){S.turn%=S.names.length;$('who').textContent=who(S.turn);
+ $('chips').replaceChildren(...S.names.map((_,i)=>{const b=el('button',{textContent:who(i),onclick(){S.turn=i;save();head()}});b.setAttribute('aria-pressed',i===S.turn);return b}));
+ const n=C.reduce((s,_,c)=>s+free(c).length,0);$('left').textContent=n===1?'Queda 1 pregunta':`Quedan ${n} preguntas`}
+function names(){$('names').replaceChildren(...S.names.map((n,i)=>{const r=el('div'),t=el('input',{id:'name'+i,value:n,maxLength:20,autocomplete:'off',oninput(){S.names[i]=this.value;save();head()}});t.setAttribute('aria-label','Nombre '+(i+1));r.append(t);
+ if(S.names.length>2)r.append(el('button',{textContent:'Quitar',onclick(){S.names.splice(i,1);if(i<S.turn)S.turn--;save();names();head()}}));return r}))}
+function own(){$('own').replaceChildren(...S.own.map((o,i)=>{const r=el('li');r.append(el('span',{textContent:o.q}),el('button',{textContent:'Quitar',onclick(){S.own.splice(i,1);save();own();head()}}));return r}))}
+
+function show(){const {c,q}=S.cur,k=C[c];clearInterval(tick);
+ $('d').style.background=k.bg;$('d').style.color=k.fg;
+ $('dcat').textContent=`${k.n}, para ${who(S.turn)}`;$('dq').textContent=q;$('dhow').textContent=k.how;
+ $('clock').hidden=!k.clock;$('clock').style.display=k.clock?'':'none';$('clock').disabled=false;$('clock').textContent=k.clock===3?'Contar 3, 2, 1':'Empezar 30 segundos';
+ $('swap').style.display=free(c).length?'':'none';
+ if(!$('d').open)$('d').showModal();$('dq').focus()}
+function draw(c){const q=rnd(free(c));S.used.push(q);S.cur={c,q};save();head();show()}
+
+$('spin').onclick=()=>{let a=C.map((_,i)=>i).filter(i=>free(i).length);
+ if(!a.length){S.used=[];a=C.map((_,i)=>i)}
+ const b=a.filter(i=>i!==last),c=rnd(b.length?b:a);last=c;
+ const to=-c*45+Math.random()*32-16,ms=calm.matches?0:4200;
+ rot+=1800+(((to-rot)%360)+360)%360;
+ $('disc').style.transition=`transform ${ms}ms cubic-bezier(.12,.7,.1,1)`;$('disc').style.transform=`rotate(${rot}deg)`;
+ $('spin').disabled=true;$('spin').textContent='Girando…';
+ setTimeout(()=>{$('spin').disabled=false;$('spin').textContent='Girar la ruleta';draw(c)},ms+350)};
+$('clock').onclick=()=>{const k=C[S.cur.c].clock;let n=k;$('clock').disabled=true;$('clock').textContent=n;clearInterval(tick);
+ tick=setInterval(()=>{if(--n)$('clock').textContent=n;else{clearInterval(tick);$('clock').textContent=k===3?'¡Ya!':'¡Tiempo! Aplausos';setTimeout(()=>$('clock').disabled=false,900)}},1000)};
+$('swap').onclick=()=>draw(S.cur.c);
+$('next').onclick=()=>$('d').close();
+$('d').onclose=()=>{clearInterval(tick);S.cur=null;S.turn++;head();save();$('spin').focus()};
+$('plus').onclick=()=>{S.names.push('');save();names();head();$('name'+(S.names.length-1)).focus()};
+$('reset').onclick=()=>{S.used=[];save();head();$('reset').textContent='Listo, están todas de vuelta';setTimeout(()=>$('reset').textContent='Volver a usar todas las preguntas',2000)};
+$('f').onsubmit=e=>{e.preventDefault();const q=$('qtext').value.trim(),c=+$('qcat').value;if(!q||pool(c).includes(q))return;S.own.push({c,q});$('qtext').value='';save();own();head()};
+
+function start(h){try{Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch{}
+ if(h&&h.S){S=h.S;$('qtext').value=h.t||'';$('qcat').value=h.c||0}
+ names();own();head();if(S.cur)show()}
+const hot=window.claude?.hot;hot?.snapshot(()=>({S,t:$('qtext').value,c:$('qcat').value}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}</script></body></html>
